@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Little Universe ✨ Intercambio Mágico</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0f0a1f;
+      --bg-mid: #1d143b;
+      --gold-soft: #f6e0b5;
+      --gold-bright: #ffd77a;
+      --rose-pastel: #f4b8d0;
+      --lavender-glow: #c8b6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #2a1b54 0%, #140d2b 45%, #090614 100%);
+      color: #fdf8ff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    .font-cormorant {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Fondo cósmico animado */
+    .cosmos-aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 80% 15%, rgba(244, 184, 208, 0.16) 0%, transparent 50%),
+        radial-gradient(ellipse at 15% 80%, rgba(162, 136, 255, 0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 50%, rgba(255, 215, 122, 0.06) 0%, transparent 65%);
+      animation: auroraPulse 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraPulse {
+      0% { opacity: 0.75; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* Estrellas titilantes */
+    .star-particle {
+      position: fixed;
+      border-radius: 9999px;
+      background: #fff;
+      pointer-events: none;
+      z-index: 0;
+      animation: twinkle var(--dur, 4s) ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.15; transform: scale(0.8); }
+      100% { opacity: 0.95; transform: scale(1.25); box-shadow: 0 0 8px rgba(255, 232, 179, 0.9); }
+    }
+
+    /* Contenedor del sobre 3D */
+    .envelope-stage {
+      perspective: 1200px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      height: 245px;
+      margin: 0 auto;
+      cursor: pointer;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: floatEnvelope 4.5s ease-in-out infinite;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .envelope-wrapper.opened {
+      animation: none;
+      cursor: default;
+    }
+
+    @keyframes floatEnvelope {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Cuerpo del sobre */
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #2b1d52 0%, #1c1238 60%, #140c2b 100%);
+      border: 1.5px solid rgba(246, 224, 181, 0.45);
+      box-shadow:
+        0 20px 50px rgba(4, 2, 15, 0.75),
+        0 0 35px rgba(200, 182, 255, 0.2),
+        inset 0 0 24px rgba(244, 184, 208, 0.12);
+      overflow: hidden;
+    }
+
+    /* Patrón celestial sutil dentro del sobre */
+    .envelope-body::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 14px;
+      border: 1px dashed rgba(246, 224, 181, 0.25);
+      pointer-events: none;
+    }
+
+    /* Solapa inferior y laterales del sobre */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Solapa superior triangular */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 138px;
+      z-index: 4;
+      transform-origin: top center;
+      transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s 0.45s;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    }
+
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Sello de lacre mágico */
+    .wax-seal {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 74px;
+      height: 74px;
+      z-index: 5;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 30%, #f7b2c9 0%, #c9648c 55%, #873257 100%);
+      border: 2px solid #fce3b4;
+      box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.55),
+        0 0 25px rgba(244, 184, 208, 0.65),
+        inset 0 2px 6px rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 236, 194, 0.65);
+    }
+
+    .envelope-wrapper:hover .wax-seal {
+      transform: translateX(-50%) scale(1.08) rotate(6deg);
+      box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.6),
+        0 0 36px rgba(255, 215, 122, 0.85);
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(1.6);
+      pointer-events: none;
+    }
+
+    /* Etiqueta del nombre en el sobre */
+    .envelope-label {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      width: 84%;
+      text-align: center;
+      background: rgba(15, 10, 31, 0.68);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(246, 224, 181, 0.35);
+      border-radius: 14px;
+      padding: 8px 14px;
+      transition: opacity 0.4s ease;
+    }
+
+    .envelope-wrapper.opened .envelope-label {
+      opacity: 0;
+    }
+
+    /* Carta de Tarot revelada */
+    .tarot-card-container {
+      opacity: 0;
+      transform: translateY(40px) scale(0.86);
+      pointer-events: none;
+      transition: all 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tarot-card-container.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .tarot-card {
+      position: relative;
+      width: 100%;
+      max-width: 370px;
+      margin: 0 auto;
+      border-radius: 26px;
+      padding: 14px;
+      background: linear-gradient(155deg, #2e1f5c 0%, #170f33 50%, #241647 100%);
+      border: 2px solid #f6e0b5;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.8),
+        0 0 45px rgba(244, 184, 208, 0.28),
+        0 0 80px rgba(200, 182, 255, 0.16),
+        inset 0 0 24px rgba(255, 215, 122, 0.14);
+      overflow: hidden;
+    }
+
+    .tarot-card-inner {
+      border: 1px solid rgba(246, 224, 181, 0.45);
+      border-radius: 18px;
+      padding: 18px 16px;
+      background: radial-gradient(circle at 50% 25%, rgba(244, 184, 208, 0.12), rgba(14, 9, 28, 0.65) 75%);
+      position: relative;
+    }
+
+    /* Brillo holográfico suave en la carta */
+    .tarot-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 240, 200, 0.08) 45%,
+        rgba(244, 184, 208, 0.14) 50%,
+        transparent 75%
+      );
+      background-size: 200% 200%;
+      animation: shimmerMove 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerMove {
+      0% { background-position: 200% 0%; }
+      100% { background-position: -200% 0%; }
+    }
+
+    /* Ventana de ilustración del hada */
+    .fairy-art-frame {
+      width: 176px;
+      height: 176px;
+      margin: 10px auto 12px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 232, 189, 0.22), rgba(45, 28, 92, 0.85) 72%);
+      border: 1.5px solid rgba(246, 224, 181, 0.55);
+      box-shadow:
+        0 0 30px rgba(244, 184, 208, 0.28),
+        inset 0 0 20px rgba(200, 182, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .fairy-float {
+      animation: fairyHover 3.6s ease-in-out infinite;
+    }
+
+    @keyframes fairyHover {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    /* Caja con el nombre de la persona asignada */
+    .reveal-recipient-box {
+      background: linear-gradient(135deg, rgba(255, 215, 122, 0.16), rgba(244, 184, 208, 0.18));
+      border: 1px solid rgba(255, 215, 122, 0.55);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 0 24px rgba(255, 215, 122, 0.16);
+    }
+
+    /* Partículas mágicas al abrir */
+    .sparkle-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      animation: burstFly 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(180deg);
+      }
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d081c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(246, 224, 181, 0.3);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="selection:bg-pink-300/30 selection:text-amber-100">
+
+  <!-- Capa de aurora y estrellas -->
+  <div class="cosmos-aurora"></div>
+  <div id="starfield"></div>
+
+  <!-- Notificación flotante tipo toast (sin alert) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#241747]/95 border border-amber-200/50 text-amber-100 text-sm shadow-2xl backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <span>✨</span>
+    <span id="toast-msg">Enlace copiado</span>
+  </div>
+
+  <!-- Barra superior minimalista -->
+  <header class="relative z-10 w-full max-w-4xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="text-amber-200 text-lg">✦</span>
+      <span class="font-cinzel text-xs sm:text-sm tracking-[0.2em] text-amber-100/90 uppercase">Our Little Universe</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="sound-toggle" onclick="toggleSound()" title="Activar/Desactivar sonido mágico"
+        class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-amber-200/25 text-amber-100/80 text-xs flex items-center gap-1.5 transition">
+        <span id="sound-icon">🔊</span>
+        <span class="hidden sm:inline" id="sound-label">Sonido</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="relative z-10 w-full max-w-4xl mx-auto px-4 py-4 sm:py-8 flex flex-col items-center justify-center min-h-[calc(100vh-76px)]">
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 1: PORTAL DE LA ORGANIZADORA (cuando no hay ?para= en la URL)   -->
+    <!-- ===================================================================== -->
+    <section id="organizer-view" class="hidden w-full max-w-3xl">
+      <div class="text-center mb-7">
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-pink-300/10 border border-pink-200/30 text-pink-200 text-xs tracking-widest uppercase mb-3">
+          <span>🧚‍♀️</span> Intercambio Navideño • 12 Hadas Cósmicas
+        </div>
+        <h1 class="font-cinzel text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-pink-200 to-purple-200 drop-shadow-sm mb-3">
+          Our Little Universe
+        </h1>
+        <p class="font-cormorant italic text-lg sm:text-xl text-purple-100/85 max-w-xl mx-auto">
+          "Doce almas estelares unidas en un mismo cielo. Envía a cada amiga y amigo su enlace secreto para que descubran su Arcano de Hada."
+        </p>
+      </div>
+
+      <!-- Aviso útil para compartir links -->
+      <div class="mb-6 p-4 rounded-2xl bg-[#1c1338]/80 border border-amber-200/25 backdrop-blur-md text-xs sm:text-sm text-purple-100/85 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+        <div class="text-2xl">🪐</div>
+        <div>
+          <p class="font-semibold text-amber-200 mb-0.5">¿Cómo enviar los 12 enlaces?</p>
+          <p class="text-purple-100/75 leading-relaxed">
+            Sube este archivo HTML a un hosting gratuito (como <strong>Netlify Drop</strong>, <strong>Vercel</strong> o <strong>GitHub Pages</strong>) y copia cada link individual desde aquí abajo para mandarlo por WhatsApp. También puedes tocar <strong>"Probar sobre"</strong> para ver cómo le aparecerá a cada quien.
+          </p>
+        </div>
+      </div>
+
+      <!-- Grid de los 12 participantes -->
+      <div id="participants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-8">
+        <!-- Se genera dinámicamente con JS -->
+      </div>
+
+      <div class="text-center text-xs text-purple-200/50 pb-6">
+        ✦ El sorteo ya está equilibrado mágicamente: nadie se repite ni se toca a sí mismo ✦
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 2: EXPERIENCIA INDIVIDUAL (Sobre Sellado + Carta del Tarot)     -->
+    <!-- ===================================================================== -->
+    <section id="participant-view" class="hidden w-full max-w-md flex flex-col items-center text-center">
+
+      <!-- Encabezado dulce -->
+      <div id="envelope-header" class="mb-6 transition-all duration-500">
+        <p class="text-xs tracking-[0.25em] uppercase text-pink-200/80 mb-1.5">✦ Intercambio Navideño ✦</p>
+        <h1 class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-100 drop-shadow">
+          Our Little Universe
+        </h1>
+        <p class="font-cormorant italic text-lg text-purple-100/85 mt-1">
+          El cosmos ha elegido un destino especial para ti...
+        </p>
+      </div>
+
+      <!-- PASO 1: SOBRE MÁGICO SELLADO -->
+      <div id="envelope-section" class="w-full envelope-stage my-2 transition-all duration-700">
+        <div id="envelope-wrapper" class="envelope-wrapper" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Abrir sobre mágico">
+          
+          <!-- Fondo del sobre -->
+          <div class="envelope-body">
+            <!-- Estrellitas decorativas en las esquinas -->
+            <span class="absolute top-3 left-4 text-amber-200/40 text-xs">✦</span>
+            <span class="absolute top-3 right-4 text-amber-200/40 text-xs">✦</span>
+          </div>
+
+          <!-- Solapas inferiores/laterales SVG -->
+          <div class="envelope-pocket">
+            <svg viewBox="0 0 360 245" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="pocketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#26184a" />
+                  <stop offset="100%" stop-color="#170e30" />
+                </linearGradient>
+              </defs>
+              <!-- Triángulo izquierdo -->
+              <polygon points="0,0 185,132 0,245" fill="url(#pocketGrad)" stroke="rgba(246,224,181,0.22)" stroke-width="1"/>
+              <!-- Triángulo derecho -->
+              <polygon points="360,0 175,132 360,245" fill="url(#pocketGrad)" stroke="rgba(246,224,181,0.22)" stroke-width="1"/>
+              <!-- Solapa inferior -->
+              <polygon points="0,245 180,115 360,245" fill="#1e133b" stroke="rgba(246,224,181,0.35)" stroke-width="1.2"/>
+            </svg>
+          </div>
+
+          <!-- Solapa superior que se abre -->
+          <div class="envelope-flap">
+            <svg viewBox="0 0 360 138" preserveAspectRatio="none" class="w-full h-full">
+              <defs>
+                <linearGradient id="flapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#37246b" />
+                  <stop offset="100%" stop-color="#221545" />
+                </linearGradient>
+              </defs>
+              <polygon points="0,0 360,0 180,134" fill="url(#flapGrad)" stroke="rgba(246,224,181,0.5)" stroke-width="1.5"/>
+            </svg>
+          </div>
+
+          <!-- Sello de lacre central -->
+          <div class="wax-seal">
+            <svg viewBox="0 0 40 40" class="w-9 h-9 text-amber-100 drop-shadow">
+              <path fill="currentColor" d="M20 3 L23.5 14.5 L35 18 L23.5 21.5 L20 33 L16.5 21.5 L5 18 L16.5 14.5 Z"/>
+              <circle cx="29" cy="9" r="1.5" fill="currentColor" opacity="0.8"/>
+              <circle cx="11" cy="28" r="1.3" fill="currentColor" opacity="0.8"/>
+            </svg>
+          </div>
+
+          <!-- Destinatario del sobre -->
+          <div class="envelope-label">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-pink-200/80">Para:</p>
+            <p id="envelope-recipient-name" class="font-cinzel text-xl sm:text-2xl font-bold text-amber-100 tracking-wide">
+              Nombre
+            </p>
+          </div>
+        </div>
+
+        <p id="tap-hint" class="mt-6 text-sm text-amber-100/80 animate-pulse flex items-center justify-center gap-2">
+          <span>✨</span> Toca el sello estelar para abrir tu sobre <span>✨</span>
+        </p>
+      </div>
+
+      <!-- PASO 2: CARTA DEL TAROT DE HADAS REVELADA -->
+      <div id="tarot-section" class="tarot-card-container w-full mt-1">
+        <div class="tarot-card">
+          <div class="tarot-shimmer"></div>
+          <div class="tarot-card-inner">
+            
+            <!-- Encabezado del Arcano -->
+            <div class="flex items-center justify-between text-amber-200/75 text-xs px-1">
+              <span>✧</span>
+              <span id="card-roman" class="font-cinzel tracking-[0.25em] font-bold text-sm text-amber-200">XVII</span>
+              <span>✧</span>
+            </div>
+
+            <h2 id="card-arcana-title" class="font-cinzel text-lg sm:text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-pink-200 to-amber-100 mt-1">
+              El Hada de la Estrella
+            </h2>
+            <p id="card-owner-subtitle" class="text-xs text-purple-200/75 mt-0.5">
+              Arcano personal de <strong id="card-owner-name" class="text-pink-200">Andrea</strong>
+            </p>
+
+            <!-- Ilustración SVG de Hada Cósmica -->
+            <div class="fairy-art-frame">
+              <div id="fairy-svg-container" class="w-36 h-36 fairy-float flex items-center justify-center">
+                <!-- SVG dinámico por arcano -->
+              </div>
+            </div>
+
+            <!-- Descripción dulce del arcano -->
+            <p id="card-cosmic-quote" class="font-cormorant italic text-base sm:text-lg text-purple-100/90 leading-snug px-2 mb-4">
+              "Tu luz guía los sueños más dulces de nuestro pequeño universo."
+            </p>
+
+            <!-- Revelación del Amigo Secreto -->
+            <div class="reveal-recipient-box">
+              <p class="text-[11px] uppercase tracking-[0.22em] text-amber-200/85 mb-1">
+                🎄 Tu persona secreta esta Navidad es:
+              </p>
+              <p id="secret-match-name" class="font-cinzel text-2xl sm:text-3xl font-black text-amber-100 tracking-wider drop-shadow">
+                Miguel
+              </p>
+              <p id="secret-match-arcana" class="text-xs text-pink-200/90 mt-1 font-medium">
+                (XIX • El Hada del Sol)
+              </p>
+            </div>
+
+            <!-- Pie de carta -->
+            <div class="mt-4 pt-3 border-t border-amber-200/20 flex items-center justify-between text-[11px] text-purple-200/65">
+              <span>✦ Our Little Universe</span>
+              <span>Navidad 2026 ✦</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones discretos debajo de la carta -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button onclick="resetEnvelope()" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-amber-200/25 text-xs text-amber-100/85 transition">
+            ↺ Volver a cerrar sobre
+          </button>
+          <button id="back-to-portal-btn" onclick="goToPortal()" class="hidden px-4 py-2 rounded-full bg-pink-300/15 hover:bg-pink-300/25 border border-pink-200/35 text-xs text-pink-100 transition">
+            🧚‍♀️ Volver al portal (12 links)
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN DEL SORTEO (Derangement cerrado de 12 participantes)
+    //    Cada persona tiene un Arcano de Hada único y un destinatario distinto.
+    // =========================================================================
+    const UNIVERSE_DATA = [
+      {
+        name: "Andrea",
+        roman: "XVII",
+        arcana: "El Hada de la Estrella",
+        themeColor: "#f9d89c",
+        wingColor: "#c8b6ff",
+        motif: "star",
+        quote: "Derramas polvo de estrellas y esperanza dondequiera que vas; tu brillo ilumina todo nuestro universo.",
+        givesTo: "Miguel"
+      },
+      {
+        name: "Brenda",
+        roman: "III",
+        arcana: "El Hada de la Emperatriz",
+        themeColor: "#f4b8d0",
+        wingColor: "#ffd6e7",
+        motif: "crown",
+        quote: "Floreces con ternura, calidez y magia creativa; haces que cada momento compartido sea inolvidable.",
+        givesTo: "Lita"
+      },
+      {
+        name: "Dani",
+        roman: "I",
+        arcana: "El Hada de la Magia",
+        themeColor: "#b8e0ff",
+        wingColor: "#d6c8ff",
+        motif: "wand",
+        quote: "Tienes el don de transformar lo cotidiano en algo extraordinario con una sola chispa de tu corazón.",
+        givesTo: "Magda"
+      },
+      {
+        name: "Estefany",
+        roman: "0",
+        arcana: "El Hada de los Sueños",
+        themeColor: "#fbc2eb",
+        wingColor: "#a6c1ee",
+        motif: "cloud",
+        quote: "Viajas entre nubes de algodón y constelaciones nuevas, recordándonos que todo deseo bonito es posible.",
+        givesTo: "Lau"
+      },
+      {
+        name: "Lita",
+        roman: "XIV",
+        arcana: "El Hada de la Templanza",
+        themeColor: "#bdf2e5",
+        wingColor: "#d9f7be",
+        motif: "potion",
+        quote: "Mezclas dulzura, calma y luz estelar en perfecta armonía para cuidar a quienes amas.",
+        givesTo: "Suny"
+      },
+      {
+        name: "Magda",
+        roman: "XXI",
+        arcana: "El Hada del Universo",
+        themeColor: "#ffd77a",
+        wingColor: "#e0c3fc",
+        motif: "planet",
+        quote: "En tu corazón caben galaxias enteras de alegría, unión y magia infinita para nuestro grupo.",
+        givesTo: "Kath"
+      },
+      {
+        name: "Miguel",
+        roman: "XIX",
+        arcana: "El Hada del Sol",
+        themeColor: "#ffcf70",
+        wingColor: "#ffe8a3",
+        motif: "sun",
+        quote: "Irradias energía dorada, risas sinceras y un calorcito que siempre alegra nuestro pequeño universo.",
+        givesTo: "Pau"
+      },
+      {
+        name: "Pau",
+        roman: "XVIII",
+        arcana: "El Hada de la Luna",
+        themeColor: "#d2c4ff",
+        wingColor: "#f3d1f4",
+        motif: "moon",
+        quote: "Guardas la magia serena de la noche, la intuición dulce y el brillo suave de las estrellas.",
+        givesTo: "Dani"
+      },
+      {
+        name: "Suny",
+        roman: "X",
+        arcana: "El Hada de la Fortuna",
+        themeColor: "#ffe29a",
+        wingColor: "#ffc6d9",
+        motif: "wheel",
+        quote: "Atraes coincidencias hermosas, buena vibra y destellos de suerte allá donde vuelan tus alas.",
+        givesTo: "Paam"
+      },
+      {
+        name: "Kath",
+        roman: "VI",
+        arcana: "El Hada de los Enamorados",
+        themeColor: "#ffafcc",
+        wingColor: "#ffc8dd",
+        motif: "heart",
+        quote: "Tu esencia es puro cariño, amistad leal y dulzura cósmica que une nuestros corazones.",
+        givesTo: "Brenda"
+      },
+      {
+        name: "Paam",
+        roman: "IX",
+        arcana: "El Hada de la Luz Interior",
+        themeColor: "#f6e0b5",
+        wingColor: "#cdb4db",
+        motif: "lantern",
+        quote: "Sostienes un farolito de sabiduría y ternura que siempre sabe encontrar el camino más bonito.",
+        givesTo: "Estefany"
+      },
+      {
+        name: "Lau",
+        roman: "XI",
+        arcana: "El Hada de la Armonía",
+        themeColor: "#caffbf",
+        wingColor: "#bdb2ff",
+        motif: "crystal",
+        quote: "Equilibras la magia del cosmos con tu sonrisa dulce y tu espíritu luminoso.",
+        givesTo: "Andrea"
+      }
+    ];
+
+    // =========================================================================
+    // 2. GENERADOR DE ILUSTRACIONES SVG DE HADAS CÓSMICAS
+    // =========================================================================
+    function createFairySVG(person) {
+      const c1 = person.themeColor;
+      const c2 = person.wingColor;
+
+      let motifSVG = "";
+      switch (person.motif) {
+        case "star":
+          motifSVG = `<polygon points="100,20 103,29 112,29 105,34 107,43 100,38 93,43 95,34 88,29 97,29" fill="${c1}" />`;
+          break;
+        case "sun":
+          motifSVG = `<circle cx="100" cy="30" r="8" fill="${c1}" /><circle cx="100" cy="30" r="13" fill="none" stroke="${c1}" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+          break;
+        case "moon":
+          motifSVG = `<path d="M104 21 A10 10 0 1 0 104 41 A7.5 7.5 0 1 1 104 21 Z" fill="${c1}" />`;
+          break;
+        case "heart":
+          motifSVG = `<path d="M100 39 C100 39 88 31 88 24 A6 6 0 0 1 100 22 A6 6 0 0 1 112 24 C112 31 100 39 100 39 Z" fill="${c1}" />`;
+          break;
+        case "planet":
+          motifSVG = `<circle cx="100" cy="30" r="7" fill="${c1}" /><ellipse cx="100" cy="30" rx="15" ry="4" fill="none" stroke="#fff" stroke-width="1.3" transform="rotate(-18 100 30)"/>`;
+          break;
+        case "crown":
+          motifSVG = `<path d="M89 36 L91 25 L96 31 L100 22 L104 31 L109 25 L111 36 Z" fill="${c1}" />`;
+          break;
+        case "wand":
+          motifSVG = `<line x1="128" y1="95" x2="144" y2="75" stroke="${c1}" stroke-width="2" stroke-linecap="round"/><polygon points="145,68 147,73 152,73 148,76 149,81 145,78 141,81 142,76 138,73 143,73" fill="#fff"/>`;
+          break;
+        case "crystal":
+          motifSVG = `<polygon points="100,19 107,30 100,41 93,30" fill="${c1}" stroke="#fff" stroke-width="1"/>`;
+          break;
+        case "lantern":
+          motifSVG = `<rect x="132" y="84" width="10" height="14" rx="4" fill="${c1}" stroke="#fff" stroke-width="1"/><circle cx="137" cy="91" r="3" fill="#fff"/>`;
+          break;
+        case "potion":
+          motifSVG = `<circle cx="137" cy="92" r="7" fill="${c1}" /><rect x="134" y="81" width="6" height="4" rx="1" fill="#fff"/>`;
+          break;
+        case "wheel":
+          motifSVG = `<circle cx="100" cy="30" r="9" fill="none" stroke="${c1}" stroke-width="1.8"/><line x1="100" y1="21" x2="100" y2="39" stroke="${c1}" stroke-width="1.2"/><line x1="91" y1="30" x2="109" y2="30" stroke="${c1}" stroke-width="1.2"/>`;
+          break;
+        default:
+          motifSVG = `<path d="M90 35 Q92 27 99 28 Q103 23 109 28 Q114 29 112 35 Z" fill="${c1}" />`;
+      }
+
+      return `
+        <svg viewBox="0 0 200 200" class="w-full h-full overflow-visible">
+          <defs>
+            <radialGradient id="wingGrad-${person.name}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+              <stop offset="60%" stop-color="${c2}" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="${c1}" stop-opacity="0.25"/>
+            </radialGradient>
+            <linearGradient id="dressGrad-${person.name}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Halo cósmico detrás del hada -->
+          <circle cx="100" cy="105" r="64" fill="none" stroke="${c1}" stroke-width="0.9" stroke-dasharray="2 5" opacity="0.65"/>
+
+          <!-- Alas superiores -->
+          <path d="M94 96 C62 62, 34 72, 46 102 C54 118, 78 114, 94 105 Z" fill="url(#wingGrad-${person.name})" stroke="#fff" stroke-width="1"/>
+          <path d="M106 96 C138 62, 166 72, 154 102 C146 118, 122 114, 106 105 Z" fill="url(#wingGrad-${person.name})" stroke="#fff" stroke-width="1"/>
+
+          <!-- Alas inferiores -->
+          <path d="M94 107 C68 112, 54 136, 72 146 C84 152, 93 132, 96 114 Z" fill="url(#wingGrad-${person.name})" stroke="#fff" stroke-width="0.9"/>
+          <path d="M106 107 C132 112, 146 136, 128 146 C116 152, 107 132, 104 114 Z" fill="url(#wingGrad-${person.name})" stroke="#fff" stroke-width="0.9"/>
+
+          <!-- Cabello fluido pastel -->
+          <path d="M84 74 C76 88, 76 112, 85 124 C92 116, 108 116, 115 124 C124 112, 124 88, 116 74 Z" fill="#3a286b" opacity="0.85"/>
+
+          <!-- Vestido de pétalos estelares -->
+          <path d="M92 96 L108 96 L120 144 Q110 138 100 147 Q90 138 80 144 Z" fill="url(#dressGrad-${person.name})" stroke="#fff" stroke-width="1"/>
+
+          <!-- Piernitas delicadas -->
+          <path d="M95 143 L92 165" stroke="#ffe5d9" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M105 143 L109 163" stroke="#ffe5d9" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Bracitos -->
+          <path d="M92 99 Q78 106 74 96" fill="none" stroke="#ffe5d9" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M108 99 Q122 106 128 95" fill="none" stroke="#ffe5d9" stroke-width="2.4" stroke-linecap="round"/>
+
+          <!-- Cabecita -->
+          <circle cx="100" cy="78" r="14" fill="#ffe5d9"/>
+          <!-- Flequillo dulce -->
+          <path d="M86 76 C88 63, 112 63, 114 76 C108 71, 92 71, 86 76 Z" fill="#4b3587"/>
+          <!-- Ojitos cerrados felices / estelares -->
+          <path d="M93 79 Q95.5 81.5 98 79" fill="none" stroke="#3a286b" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M102 79 Q104.5 81.5 107 79" fill="none" stroke="#3a286b" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Mejillas sonrojadas -->
+          <circle cx="91" cy="82" r="2" fill="#f497b6" opacity="0.7"/>
+          <circle cx="109" cy="82" r="2" fill="#f497b6" opacity="0.7"/>
+
+          <!-- Símbolo único del Arcano -->
+          ${motifSVG}
+
+          <!-- Destellos alrededor -->
+          <circle cx="58" cy="58" r="2" fill="#fff"/>
+          <circle cx="145" cy="55" r="2.2" fill="${c1}"/>
+          <circle cx="62" cy="152" r="1.8" fill="${c1}"/>
+          <circle cx="140" cy="150" r="2" fill="#fff"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. EFECTOS DE SONIDO MÁGICOS (Web Audio API - sin archivos externos)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("sound-icon").textContent = soundEnabled ? "🔊" : "🔇";
+      document.getElementById("sound-label").textContent = soundEnabled ? "Sonido" : "Silencio";
+      showToast(soundEnabled ? "Sonido mágico activado" : "Sonido silenciado");
+    }
+
+    function playMagicChime() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+
+        // Acorde celestial arpegiado (Do mayor 9 / Lidio dulce)
+        const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.09);
+
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.11, audioCtx.currentTime + idx * 0.09 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + idx * 0.09 + 1.3);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(audioCtx.currentTime + idx * 0.09);
+          osc.stop(audioCtx.currentTime + idx * 0.09 + 1.35);
+        });
+      } catch (e) {
+        // Ignorar si el navegador bloquea audio sin interacción previa
+      }
+    }
+
+    // =========================================================================
+    // 4. ESTRELLAS DE FONDO Y PARTÍCULAS AL ABRIR EL SOBRE
+    // =========================================================================
+    function initStarfield() {
+      const container = document.getElementById("starfield");
+      const count = 65;
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement("div");
+        star.className = "star-particle";
+        const size = Math.random() * 2.6 + 1;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${Math.random() * 100}vw`;
+        star.style.top = `${Math.random() * 100}vh`;
+        star.style.setProperty("--dur", `${(Math.random() * 3.5 + 2.2).toFixed(1)}s`);
+        star.style.animationDelay = `${(Math.random() * 4).toFixed(1)}s`;
+        container.appendChild(star);
+      }
+    }
+
+    function spawnCosmicBurst() {
+      const symbols = ["✦", "✧", "✨", "⋆", "🧚‍♀️", "🌙"];
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement("div");
+        el.className = "sparkle-burst";
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = `${centerX}px`;
+        el.style.top = `${centerY}px`;
+        el.style.fontSize = `${Math.random() * 14 + 12}px`;
+        el.style.color = i % 2 === 0 ? "#ffd77a" : "#f4b8d0";
+
+        const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.4;
+        const dist = Math.random() * 170 + 70;
+        el.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        el.style.setProperty("--ty", `${Math.sin(angle) * dist - 30}px`);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1450);
+      }
+    }
+
+    // =========================================================================
+    // 5. UTILIDADES DE NOTIFICACIÓN Y ENLACES
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-2");
+      }, 2600);
+    }
+
+    function getPersonalLink(name) {
+      const baseUrl = window.location.origin + window.location.pathname;
+      return `${baseUrl}?para=${encodeURIComponent(name)}`;
+    }
+
+    function copyLink(name) {
+      const url = getPersonalLink(name);
+      const tempInput = document.createElement("input");
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showToast(`Enlace mágico de ${name} copiado ✨`);
+    }
+
+    // =========================================================================
+    // 6. LÓGICA DE NAVEGACIÓN Y REVELACIÓN DEL SOBRE / TAROT
+    // =========================================================================
+    let currentParticipant = null;
+    let isOpened = false;
+    let cameFromPortal = false;
+
+    function renderOrganizerPortal() {
+      const grid = document.getElementById("participants-grid");
+      grid.innerHTML = "";
+
+      UNIVERSE_DATA.forEach((person) => {
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-2xl bg-[#1c1238]/85 border border-amber-200/25 hover:border-amber-200/55 backdrop-blur-md transition flex flex-col justify-between shadow-lg";
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-cinzel text-xs text-amber-200/80 tracking-widest">${person.roman}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-white/5 text-pink-200/90 border border-pink-200/20">Hada Cósmica</span>
+            </div>
+            <h3 class="font-cinzel text-xl font-bold text-amber-100">${person.name}</h3>
+            <p class="text-xs text-purple-200/75 mt-0.5 mb-3">${person.arcana}</p>
+          </div>
+
+          <div class="flex items-center gap-2 pt-2 border-t border-white/10">
+            <button onclick="copyLink('${person.name}')"
+              class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-amber-200/20 to-pink-300/20 hover:from-amber-200/30 hover:to-pink-300/30 border border-amber-200/40 text-amber-100 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <span>🔗</span> Copiar Link
+            </button>
+            <button onclick="previewParticipant('${person.name}')"
+              class="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-purple-100 text-xs transition"
+              title="Probar sobre de ${person.name}">
+              ✉️ Probar
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setupParticipantView(person, fromPortal = false) {
+      currentParticipant = person;
+      cameFromPortal = fromPortal;
+      isOpened = false;
+
+      // Encontrar datos de la persona asignada para mostrar también su arcano
+      const matchObj = UNIVERSE_DATA.find(p => p.name === person.givesTo);
+
+      // Llenar sobre
+      document.getElementById("envelope-recipient-name").textContent = person.name;
+
+      // Llenar carta de tarot
+      document.getElementById("card-roman").textContent = person.roman;
+      document.getElementById("card-arcana-title").textContent = person.arcana;
+      document.getElementById("card-owner-name").textContent = person.name;
+      document.getElementById("fairy-svg-container").innerHTML = createFairySVG(person);
+      document.getElementById("card-cosmic-quote").textContent = `"${person.quote}"`;
+      document.getElementById("secret-match-name").textContent = person.givesTo;
+      document.getElementById("secret-match-arcana").textContent = matchObj
+        ? `(${matchObj.roman} • ${matchObj.arcana})`
+        : "";
+
+      // Resetear estados visuales
+      document.getElementById("envelope-wrapper").classList.remove("opened");
+      document.getElementById("envelope-section").classList.remove("hidden", "opacity-0", "scale-95");
+      document.getElementById("tap-hint").classList.remove("hidden");
+      document.getElementById("tarot-section").classList.remove("visible");
+      document.getElementById("tarot-section").classList.add("hidden");
+
+      // Mostrar botón de volver al portal solo si entró desde el portal de organizadora
+      const backBtn = document.getElementById("back-to-portal-btn");
+      if (cameFromPortal) {
+        backBtn.classList.remove("hidden");
+      } else {
+        backBtn.classList.add("hidden");
+      }
+
+      document.getElementById("organizer-view").classList.add("hidden");
+      document.getElementById("participant-view").classList.remove("hidden");
+    }
+
+    function openEnvelope() {
+      if (isOpened) return;
+      isOpened = true;
+
+      playMagicChime();
+      spawnCosmicBurst();
+
+      const wrapper = document.getElementById("envelope-wrapper");
+      wrapper.classList.add("opened");
+      document.getElementById("tap-hint").classList.add("hidden");
+
+      // Transición suave del sobre abierto a la carta revelada
+      setTimeout(() => {
+        const envSection = document.getElementById("envelope-section");
+        envSection.classList.add("opacity-0", "scale-95");
+
+        setTimeout(() => {
+          envSection.classList.add("hidden");
+          const tarotSec = document.getElementById("tarot-section");
+          tarotSec.classList.remove("hidden");
+          // Forzar reflow para activar animación
+          void tarotSec.offsetWidth;
+          tarotSec.classList.add("visible");
+        }, 420);
+      }, 650);
+    }
+
+    function resetEnvelope() {
+      if (!currentParticipant) return;
+      setupParticipantView(currentParticipant, cameFromPortal);
+    }
+
+    function previewParticipant(name) {
+      const person = UNIVERSE_DATA.find(p => p.name.toLowerCase() === name.toLowerCase());
+      if (person) {
+        setupParticipantView(person, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function goToPortal() {
+      // Limpiar parámetro de URL si existiera
+      const cleanUrl = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+
+      document.getElementById("participant-view").classList.add("hidden");
+      document.getElementById("organizer-view").classList.remove("hidden");
+      renderOrganizerPortal();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 7. INICIALIZACIÓN SEGÚN PARÁMETRO ?para=Nombre
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      initStarfield();
+
+      const params = new URLSearchParams(window.location.search);
+      const paraParam = params.get("para");
+
+      if (paraParam) {
+        const normalized = paraParam.trim().toLowerCase();
+        const found = UNIVERSE_DATA.find(p => p.name.toLowerCase() === normalized);
+
+        if (found) {
+          setupParticipantView(found, false);
+          return;
+        }
+      }
+
+      // Si no hay parámetro válido, mostrar el portal de la organizadora
+      document.getElementById("organizer-view").classList.remove("hidden");
+      renderOrganizerPortal();
+    });
+
+    // Permitir abrir el sobre con Enter/Espacio para accesibilidad
+    document.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && document.activeElement?.id === "envelope-wrapper") {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+  </script>
+</body>
+</html>
